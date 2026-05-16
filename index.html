@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kinan 💗</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:linear-gradient(to bottom,#ffd6e7,#fff0f5);
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+color:#ff4f8b;
+}
+
+.page{
+position:absolute;
+width:100%;
+height:100%;
+display:none;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:30px;
+animation:fade .7s ease;
+}
+
+.active{
+display:flex;
+}
+
+h1{
+font-size:2.3rem;
+margin-bottom:20px;
+text-shadow:0 0 10px rgba(255,105,180,.3);
+}
+
+button{
+margin-top:25px;
+padding:12px 24px;
+border:none;
+border-radius:999px;
+background:#ff7eb3;
+color:white;
+font-size:1rem;
+cursor:pointer;
+box-shadow:0 4px 15px rgba(255,105,180,.3);
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+background:#ff5e9e;
+}
+
+.heart-btn{
+font-size:2rem;
+background:transparent;
+box-shadow:none;
+}
+
+.choices{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+justify-content:center;
+margin-top:25px;
+}
+
+textarea{
+width:300px;
+height:120px;
+border:none;
+border-radius:20px;
+padding:15px;
+resize:none;
+outline:none;
+margin-top:20px;
+font-size:1rem;
+background:white;
+color:#ff4f8b;
+}
+
+.hidden{
+display:none;
+}
+
+.falling-heart{
+position:absolute;
+top:-20px;
+animation:fall linear forwards;
+pointer-events:none;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="page active" id="page1">
+<h1>Kinann 💗</h1>
+<button onclick="nextPage(2)">tap pelan pelan</button>
+</div>
+
+<div class="page" id="page2">
+<h1>abiy cuma mau bilang...</h1>
+<button onclick="nextPage(3)">lanjut gaa</button>
+</div>
+
+<div class="page" id="page3">
+<h1>kalo ada apa apa...</h1>
+<button onclick="nextPage(4)">swipe ➜</button>
+</div>
+
+<div class="page" id="page4">
+<h1>cerita yaa ke abiy 🥺</h1>
+<button class="heart-btn" onclick="nextPage(5)">❤️</button>
+</div>
+
+<div class="page" id="page5">
+<h1>jangan dipendem sendiri...</h1>
+<button id="holdBtn">tahan 2 detik 💗</button>
+</div>
+
+<div class="page" id="page6">
+<h1>abiy bakal dengerin kinan kok 💞</h1>
+<button onclick="nextPage(7)">lanjut</button>
+</div>
+
+<div class="page" id="page7">
+<h1>jadiii... mau cerita gaa? 🥺</h1>
+
+<div class="choices">
+<button onclick="silentMode()">masih mau diem</button>
+<button onclick="openInput()">mau cerita ke abiy</button>
+</div>
+
+<div id="inputSection" class="hidden">
+<textarea id="messageInput" placeholder="cerita ke abiy di sini yaa..."></textarea>
+<br>
+<button onclick="sendWhatsApp()">kirim ke abiy 💌</button>
+</div>
+
+</div>
+
+<script>
+
+function nextPage(page){
+document.querySelectorAll('.page').forEach(p=>{
+p.classList.remove('active');
+});
+
+document.getElementById('page'+page).classList.add('active');
+
+if(page===6){
+for(let i=0;i<40;i++){
+createHeart();
+}
+}
+}
+
+let holdTimeout;
+
+const holdBtn=document.getElementById('holdBtn');
+
+holdBtn.addEventListener('touchstart',startHold);
+holdBtn.addEventListener('mousedown',startHold);
+
+holdBtn.addEventListener('touchend',cancelHold);
+holdBtn.addEventListener('mouseup',cancelHold);
+
+function startHold(){
+holdTimeout=setTimeout(()=>{
+nextPage(6);
+},2000);
+}
+
+function cancelHold(){
+clearTimeout(holdTimeout);
+}
+
+function silentMode(){
+alert('gapapa pelan pelan yaa, abiy tetep ada buat kinan 💗');
+}
+
+function openInput(){
+document.getElementById('inputSection').classList.remove('hidden');
+}
+
+function sendWhatsApp(){
+
+const phoneNumber='6281234567890';
+
+const message=document.getElementById('messageInput').value;
+
+const finalMessage=`Kinan cerita: ${message}`;
+
+const url=`https://wa.me/${phoneNumber}?text=${encodeURIComponent(finalMessage)}`;
+
+window.open(url,'_blank');
+}
+
+function createHeart(){
+
+const heart=document.createElement('div');
+
+heart.classList.add('falling-heart');
+
+heart.innerHTML='💗';
+
+heart.style.left=Math.random()*window.innerWidth+'px';
+
+heart.style.fontSize=(Math.random()*20+10)+'px';
+
+heart.style.animationDuration=(Math.random()*3+2)+'s';
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},5000);
+
+}
+
+</script>
+
+</body>
+</html>
